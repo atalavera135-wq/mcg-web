@@ -149,7 +149,7 @@ footer .mini{display:flex;gap:14px}footer .mini svg{width:36px;height:36px}
 <p style="color:var(--sub)">Cuéntanos qué necesitas y te respondemos en un día laborable.</p>
 <div class="facts">Alberto Talavera · albertot@mcg-rd.com · +1 (809) 358-1381<br>Sandra Flórez · sandraf@mcg-rd.com · +1 (809) 660-3800<br>Santo Domingo, D.N., República Dominicana</div></div>
 <form id="f" style="background:var(--bg)" action="https://formsubmit.co/info@mcg-rd.com" method="POST">
-<input type="hidden" name="_subject" value="Nuevo mensaje desde mcg-rd.com"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="_subject" value="Nuevo mensaje desde mcg-rd.com"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://mcg-rd.com/?enviado=1#contacto"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row"><label>Nombre<input id="n" name="Nombre" required autocomplete="name"></label><label>Empresa<input id="e" name="Empresa" autocomplete="organization"></label></div>
 <div class="row"><label>Correo<input id="m" name="email" type="email" required autocomplete="email"></label>
 <label>Me interesa<select id="u" name="Me interesa"><option>MCG Advisory</option><option>PubliLED</option><option>PubliBus</option><option>MCG Hotspot</option><option>Otro</option></select></label></div>
@@ -162,19 +162,10 @@ footer .mini{display:flex;gap:14px}footer .mini svg{width:36px;height:36px}
 <div>© 2027 MCG Group · Santo Domingo, República Dominicana · <a href="mailto:info@mcg-rd.com">info@mcg-rd.com</a></div></div></footer>
 <a class="wa" href="https://wa.me/18093581381?text=Hola%2C%20vi%20la%20web%20de%20MCG%20Group" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg></a>
 <script>{
-const KEY='';/* clave de Web3Forms */
 const f=document.getElementById('f'),ok=document.getElementById('ok'),b=f.querySelector('button');
 const say=(t,err)=>{ok.textContent=t;ok.classList.toggle('err',!!err);ok.hidden=false};
-f.addEventListener('submit',async e=>{e.preventDefault();
- if(f._honey&&f._honey.value)return;
- b.disabled=true;b.textContent='Enviando…';say('Enviando tu mensaje, un momento…');
- const d=new FormData(f),c=new AbortController(),t=setTimeout(()=>c.abort(),KEY?20000:45000);
- try{let r,j;
-  if(KEY){d.append('access_key',KEY);d.append('subject','Nuevo mensaje desde mcg-rd.com');d.append('from_name','Web MCG Group');
-   r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d,signal:c.signal});j=await r.json()}
-  else{r=await fetch('https://formsubmit.co/ajax/info@mcg-rd.com',{method:'POST',headers:{Accept:'application/json'},body:d,signal:c.signal});j=await r.json()}
-  if(!r.ok||j.success===false||j.success==='false')throw 0;
-  f.reset();say('Gracias por escribirnos. Te respondemos en un día laborable.')
- }catch(_){say('No pudimos enviar el mensaje. Escríbenos a info@mcg-rd.com o por WhatsApp al 809-358-1381.',1)}
- clearTimeout(t);b.disabled=false;b.textContent='Enviar'})}</script>
+if(new URLSearchParams(location.search).get('enviado')==='1'){say('Gracias por escribirnos. Recibimos tu mensaje y te respondemos en un día laborable.');history.replaceState(null,'',location.pathname+'#contacto')}
+f.addEventListener('submit',e=>{if(f._honey&&f._honey.value){e.preventDefault();return}
+ if(f.dataset.sent){e.preventDefault();return}
+ f.dataset.sent=1;b.textContent='Enviando…';b.style.opacity='.7';say('Enviando tu mensaje, un momento…')})}</script>
 </body></html>
