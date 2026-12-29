@@ -98,10 +98,10 @@ footer .mini{display:flex;gap:14px}footer .mini svg{width:36px;height:36px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style><style>
 .ahero{padding-block:clamp(56px,8vw,104px)}
-.ahero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-@media(max-width:860px){.ahero .grid{grid-template-columns:minmax(0,1fr)}}
-.ahero .logo{height:52px;width:auto;max-width:100%;margin-bottom:28px}
-.ahero .photo{width:100%;height:auto;border-radius:24px;aspect-ratio:8/9;object-fit:cover;box-shadow:0 24px 48px #0008}
+.ahero .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+@media(max-width:860px){.ahero .grid{grid-template-columns:minmax(0,1fr)}.ahero .photo{justify-self:start;max-width:280px}}
+.ahero .logo{height:clamp(84px,8vw,108px);width:auto;max-width:100%;margin-bottom:32px}
+.ahero .photo{width:100%;max-width:400px;justify-self:end;height:auto;border-radius:24px;aspect-ratio:8/9;object-fit:cover;box-shadow:0 24px 48px #0008}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 @media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--mist);border-radius:22px;padding:24px 26px}
